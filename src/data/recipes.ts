@@ -1,0 +1,425 @@
+// The kitchen's recipe book. Each ingredient has a plain `item`, the word the pantry is matched on, and the
+// amount a cook reads. Staples such as salt, pepper, oil and water are left out of the lists, since every
+// kitchen has them and they would make every recipe look one item short.
+
+export type RecipeTag = 'vegetarian' | 'vegan' | 'quick' | 'high-protein' | 'comfort' | 'light' | 'batch';
+
+export interface Ingredient {
+  item: string;
+  amount: string;
+}
+
+export interface Recipe {
+  id: string;
+  title: string;
+  blurb: string;
+  minutes: number;
+  serves: number;
+  tags: RecipeTag[];
+  // The hue of the recipe's tile, from 0 to 360, so the board reads at a glance with no photos to load.
+  hue: number;
+  ingredients: Ingredient[];
+  steps: string[];
+}
+
+export const RECIPES: Recipe[] = [
+  {
+    id: 'miso-salmon',
+    title: 'Miso-glazed salmon',
+    blurb: 'Sticky, salty-sweet salmon over rice with quick-pickled cucumber.',
+    minutes: 25,
+    serves: 2,
+    tags: ['high-protein', 'quick'],
+    hue: 18,
+    ingredients: [
+      { item: 'salmon', amount: '2 fillets' },
+      { item: 'miso', amount: '2 tbsp' },
+      { item: 'honey', amount: '1 tbsp' },
+      { item: 'rice', amount: '150 g' },
+      { item: 'cucumber', amount: '1' },
+      { item: 'rice vinegar', amount: '2 tbsp' },
+    ],
+    steps: [
+      'Cook the rice.',
+      'Slice the cucumber thinly and toss with the vinegar and a pinch of salt.',
+      'Whisk the miso with the honey, brush it over the salmon and grill for 8 to 10 minutes.',
+      'Serve the salmon on the rice with the cucumber.',
+    ],
+  },
+  {
+    id: 'chickpea-curry',
+    title: 'Weeknight chickpea curry',
+    blurb: 'Spinach, chickpeas and coconut in a gentle, warming sauce.',
+    minutes: 30,
+    serves: 4,
+    tags: ['vegan', 'vegetarian', 'batch', 'comfort'],
+    hue: 42,
+    ingredients: [
+      { item: 'chickpeas', amount: '2 cans' },
+      { item: 'coconut milk', amount: '1 can' },
+      { item: 'onion', amount: '1' },
+      { item: 'garlic', amount: '3 cloves' },
+      { item: 'curry paste', amount: '2 tbsp' },
+      { item: 'spinach', amount: '150 g' },
+      { item: 'rice', amount: '250 g' },
+    ],
+    steps: [
+      'Soften the chopped onion and garlic, then fry the curry paste for a minute.',
+      'Add the chickpeas and coconut milk and simmer for 15 minutes.',
+      'Stir in the spinach until it wilts, and serve with rice.',
+    ],
+  },
+  {
+    id: 'lemon-pasta',
+    title: 'Lemon, garlic & parmesan pasta',
+    blurb: 'Ten pantry minutes to something bright and silky.',
+    minutes: 15,
+    serves: 2,
+    tags: ['vegetarian', 'quick'],
+    hue: 54,
+    ingredients: [
+      { item: 'pasta', amount: '200 g' },
+      { item: 'lemon', amount: '1' },
+      { item: 'garlic', amount: '2 cloves' },
+      { item: 'parmesan', amount: '40 g' },
+      { item: 'butter', amount: '20 g' },
+    ],
+    steps: [
+      'Boil the pasta and keep a cup of its water.',
+      'Melt the butter with the sliced garlic, then add the lemon zest and juice.',
+      'Toss the pasta with the sauce, the parmesan and a splash of pasta water until glossy.',
+    ],
+  },
+  {
+    id: 'shakshuka',
+    title: 'Smoky shakshuka',
+    blurb: 'Eggs poached in peppers and tomatoes, with bread for dipping.',
+    minutes: 30,
+    serves: 2,
+    tags: ['vegetarian', 'comfort'],
+    hue: 8,
+    ingredients: [
+      { item: 'eggs', amount: '4' },
+      { item: 'chopped tomatoes', amount: '1 can' },
+      { item: 'bell pepper', amount: '1' },
+      { item: 'onion', amount: '1' },
+      { item: 'smoked paprika', amount: '1 tsp' },
+      { item: 'bread', amount: 'to serve' },
+    ],
+    steps: [
+      'Soften the sliced onion and pepper, then add the paprika.',
+      'Pour in the tomatoes and simmer for 10 minutes.',
+      'Make four wells, crack in the eggs, cover and cook until just set.',
+    ],
+  },
+  {
+    id: 'chicken-traybake',
+    title: 'Lemon-herb chicken traybake',
+    blurb: 'One tray of crisp chicken thighs, potatoes and greens.',
+    minutes: 50,
+    serves: 4,
+    tags: ['high-protein', 'batch'],
+    hue: 32,
+    ingredients: [
+      { item: 'chicken thighs', amount: '8' },
+      { item: 'potatoes', amount: '600 g' },
+      { item: 'lemon', amount: '1' },
+      { item: 'garlic', amount: '4 cloves' },
+      { item: 'green beans', amount: '200 g' },
+      { item: 'thyme', amount: 'a few sprigs' },
+    ],
+    steps: [
+      'Toss the chicken and halved potatoes with garlic, thyme, lemon and oil.',
+      'Roast at 210 °C for 35 minutes.',
+      'Add the green beans and roast 10 minutes more.',
+    ],
+  },
+  {
+    id: 'black-bean-tacos',
+    title: 'Crispy black bean tacos',
+    blurb: 'Smashed beans, quick slaw and a squeeze of lime.',
+    minutes: 20,
+    serves: 2,
+    tags: ['vegan', 'vegetarian', 'quick'],
+    hue: 280,
+    ingredients: [
+      { item: 'black beans', amount: '1 can' },
+      { item: 'tortillas', amount: '6' },
+      { item: 'cabbage', amount: '1/4' },
+      { item: 'lime', amount: '1' },
+      { item: 'cumin', amount: '1 tsp' },
+      { item: 'avocado', amount: '1' },
+    ],
+    steps: [
+      'Fry the beans with the cumin, smashing half of them.',
+      'Shred the cabbage and dress it with lime juice and salt.',
+      'Fill warm tortillas with beans, slaw and sliced avocado.',
+    ],
+  },
+  {
+    id: 'mushroom-risotto',
+    title: 'Mushroom & thyme risotto',
+    blurb: 'Slow, stirred and worth it on a quiet evening.',
+    minutes: 40,
+    serves: 3,
+    tags: ['vegetarian', 'comfort'],
+    hue: 30,
+    ingredients: [
+      { item: 'arborio rice', amount: '250 g' },
+      { item: 'mushrooms', amount: '300 g' },
+      { item: 'onion', amount: '1' },
+      { item: 'stock', amount: '1 litre' },
+      { item: 'parmesan', amount: '50 g' },
+      { item: 'thyme', amount: 'a few sprigs' },
+      { item: 'butter', amount: '30 g' },
+    ],
+    steps: [
+      'Brown the mushrooms in butter and set aside.',
+      'Soften the onion, add the rice and toast for a minute.',
+      'Add hot stock a ladle at a time, stirring, for about 20 minutes.',
+      'Stir in the mushrooms, parmesan and thyme.',
+    ],
+  },
+  {
+    id: 'greek-salad-bowl',
+    title: 'Greek salad grain bowl',
+    blurb: 'Crunchy, briny and ready in the time it takes to boil couscous.',
+    minutes: 15,
+    serves: 2,
+    tags: ['vegetarian', 'quick', 'light'],
+    hue: 200,
+    ingredients: [
+      { item: 'couscous', amount: '150 g' },
+      { item: 'cucumber', amount: '1' },
+      { item: 'tomatoes', amount: '3' },
+      { item: 'feta', amount: '100 g' },
+      { item: 'olives', amount: 'a handful' },
+      { item: 'red onion', amount: '1/2' },
+    ],
+    steps: [
+      'Pour boiling water over the couscous and cover for 5 minutes.',
+      'Chop the cucumber, tomatoes and onion.',
+      'Fluff the couscous and top with the vegetables, olives and crumbled feta.',
+    ],
+  },
+  {
+    id: 'beef-stir-fry',
+    title: 'Ginger beef stir-fry',
+    blurb: 'High heat, crisp vegetables and a glossy soy-ginger sauce.',
+    minutes: 20,
+    serves: 2,
+    tags: ['high-protein', 'quick'],
+    hue: 350,
+    ingredients: [
+      { item: 'beef strips', amount: '300 g' },
+      { item: 'broccoli', amount: '1 head' },
+      { item: 'bell pepper', amount: '1' },
+      { item: 'ginger', amount: 'a thumb' },
+      { item: 'soy sauce', amount: '3 tbsp' },
+      { item: 'noodles', amount: '2 nests' },
+    ],
+    steps: [
+      'Cook the noodles and drain.',
+      'Sear the beef in a very hot pan and remove.',
+      'Stir-fry the broccoli, pepper and grated ginger, then return the beef with the soy sauce and noodles.',
+    ],
+  },
+  {
+    id: 'lentil-soup',
+    title: 'Red lentil & carrot soup',
+    blurb: 'Silky, cheap and better the next day.',
+    minutes: 35,
+    serves: 4,
+    tags: ['vegan', 'vegetarian', 'batch', 'light'],
+    hue: 24,
+    ingredients: [
+      { item: 'red lentils', amount: '200 g' },
+      { item: 'carrots', amount: '3' },
+      { item: 'onion', amount: '1' },
+      { item: 'stock', amount: '1.2 litres' },
+      { item: 'cumin', amount: '1 tsp' },
+      { item: 'lemon', amount: '1/2' },
+    ],
+    steps: [
+      'Soften the onion and carrots with the cumin.',
+      'Add the lentils and stock and simmer for 20 minutes.',
+      'Blend until smooth and finish with lemon juice.',
+    ],
+  },
+  {
+    id: 'pesto-gnocchi',
+    title: 'Pan-fried pesto gnocchi',
+    blurb: 'Golden gnocchi, blistered tomatoes and spinach.',
+    minutes: 15,
+    serves: 2,
+    tags: ['vegetarian', 'quick'],
+    hue: 110,
+    ingredients: [
+      { item: 'gnocchi', amount: '500 g' },
+      { item: 'pesto', amount: '3 tbsp' },
+      { item: 'cherry tomatoes', amount: '200 g' },
+      { item: 'spinach', amount: '80 g' },
+      { item: 'parmesan', amount: 'to serve' },
+    ],
+    steps: [
+      'Fry the gnocchi in oil until golden on both sides.',
+      'Add the tomatoes until they blister, then the spinach.',
+      'Stir through the pesto and finish with parmesan.',
+    ],
+  },
+  {
+    id: 'tofu-noodle-bowl',
+    title: 'Sesame tofu noodle bowl',
+    blurb: 'Crisp tofu, cold noodles and a peanut-sesame dressing.',
+    minutes: 25,
+    serves: 2,
+    tags: ['vegan', 'vegetarian', 'high-protein'],
+    hue: 160,
+    ingredients: [
+      { item: 'tofu', amount: '300 g' },
+      { item: 'noodles', amount: '2 nests' },
+      { item: 'peanut butter', amount: '2 tbsp' },
+      { item: 'soy sauce', amount: '2 tbsp' },
+      { item: 'sesame seeds', amount: '1 tbsp' },
+      { item: 'carrots', amount: '1' },
+      { item: 'cucumber', amount: '1/2' },
+    ],
+    steps: [
+      'Press and cube the tofu, then fry until crisp.',
+      'Cook the noodles and rinse them cold.',
+      'Whisk the peanut butter with the soy sauce and a splash of water.',
+      'Toss everything with shredded carrot and cucumber and top with sesame.',
+    ],
+  },
+  {
+    id: 'frittata',
+    title: 'Clear-the-fridge frittata',
+    blurb: 'The best home for leftover vegetables and the last of the cheese.',
+    minutes: 25,
+    serves: 3,
+    tags: ['vegetarian', 'high-protein', 'quick'],
+    hue: 48,
+    ingredients: [
+      { item: 'eggs', amount: '6' },
+      { item: 'spinach', amount: '100 g' },
+      { item: 'feta', amount: '80 g' },
+      { item: 'potatoes', amount: '2 cooked' },
+      { item: 'onion', amount: '1/2' },
+    ],
+    steps: [
+      'Fry the onion and sliced potatoes until golden.',
+      'Add the spinach, then the beaten eggs and crumbled feta.',
+      'Cook gently, then finish under the grill until puffed.',
+    ],
+  },
+  {
+    id: 'turkey-chili',
+    title: 'Turkey & bean chili',
+    blurb: 'A big pot for the week, freezes beautifully.',
+    minutes: 45,
+    serves: 6,
+    tags: ['high-protein', 'batch', 'comfort'],
+    hue: 4,
+    ingredients: [
+      { item: 'turkey mince', amount: '500 g' },
+      { item: 'kidney beans', amount: '2 cans' },
+      { item: 'chopped tomatoes', amount: '2 cans' },
+      { item: 'onion', amount: '1' },
+      { item: 'garlic', amount: '3 cloves' },
+      { item: 'chili powder', amount: '2 tsp' },
+      { item: 'cumin', amount: '1 tsp' },
+    ],
+    steps: [
+      'Brown the turkey with the onion and garlic.',
+      'Add the spices, tomatoes and beans.',
+      'Simmer for 30 minutes until thick.',
+    ],
+  },
+  {
+    id: 'caprese-toast',
+    title: 'Caprese toast',
+    blurb: 'A five-minute lunch when the tomatoes are good.',
+    minutes: 10,
+    serves: 1,
+    tags: ['vegetarian', 'quick', 'light'],
+    hue: 0,
+    ingredients: [
+      { item: 'bread', amount: '2 slices' },
+      { item: 'mozzarella', amount: '1 ball' },
+      { item: 'tomatoes', amount: '2' },
+      { item: 'basil', amount: 'a few leaves' },
+    ],
+    steps: [
+      'Toast the bread.',
+      'Top with sliced mozzarella and tomato, salt and basil.',
+    ],
+  },
+  {
+    id: 'sweet-potato-bowl',
+    title: 'Roast sweet potato & quinoa bowl',
+    blurb: 'Warm, filling and full of colour, with a tahini drizzle.',
+    minutes: 35,
+    serves: 2,
+    tags: ['vegan', 'vegetarian', 'light'],
+    hue: 26,
+    ingredients: [
+      { item: 'sweet potatoes', amount: '2' },
+      { item: 'quinoa', amount: '120 g' },
+      { item: 'chickpeas', amount: '1 can' },
+      { item: 'tahini', amount: '2 tbsp' },
+      { item: 'lemon', amount: '1/2' },
+      { item: 'spinach', amount: 'a handful' },
+    ],
+    steps: [
+      'Roast cubed sweet potato and chickpeas at 200 °C for 25 minutes.',
+      'Cook the quinoa.',
+      'Thin the tahini with lemon and water, and spoon over the bowls.',
+    ],
+  },
+  {
+    id: 'prawn-linguine',
+    title: 'Chilli prawn linguine',
+    blurb: 'Garlicky prawns, chilli and parsley, ready in twenty.',
+    minutes: 20,
+    serves: 2,
+    tags: ['high-protein', 'quick'],
+    hue: 14,
+    ingredients: [
+      { item: 'prawns', amount: '250 g' },
+      { item: 'pasta', amount: '200 g' },
+      { item: 'garlic', amount: '3 cloves' },
+      { item: 'chilli', amount: '1' },
+      { item: 'cherry tomatoes', amount: '150 g' },
+      { item: 'parsley', amount: 'a handful' },
+    ],
+    steps: [
+      'Boil the pasta.',
+      'Fry the garlic and chilli, add the tomatoes, then the prawns until pink.',
+      'Toss with the pasta and chopped parsley.',
+    ],
+  },
+  {
+    id: 'overnight-oats',
+    title: 'Berry overnight oats',
+    blurb: 'Stir it tonight, eat it on the way out tomorrow.',
+    minutes: 5,
+    serves: 1,
+    tags: ['vegetarian', 'quick', 'light'],
+    hue: 320,
+    ingredients: [
+      { item: 'oats', amount: '50 g' },
+      { item: 'yogurt', amount: '100 g' },
+      { item: 'milk', amount: '80 ml' },
+      { item: 'berries', amount: 'a handful' },
+      { item: 'honey', amount: '1 tsp' },
+    ],
+    steps: [
+      'Stir the oats, yogurt, milk and honey together.',
+      'Refrigerate overnight and top with berries.',
+    ],
+  },
+];
+
+export function recipeById(id: string): Recipe | undefined {
+  return RECIPES.find((recipe) => recipe.id === id);
+}

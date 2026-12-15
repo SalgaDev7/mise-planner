@@ -1,0 +1,51 @@
+# Builds Mise and publishes it on GitHub Pages on each push to main, after the unit and browser tests pass.
+# Turn Pages on in the repository's settings with "GitHub Actions" as the source. A TensorPass site key, which is
+# public, can be set as the repository variable TENSORPASS_SITE_KEY; without it, visitors use AI Wallet or
+# OpenRouter.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: npm run build
+        env:
+          VITE_TENSORPASS_SITE_KEY: ${{ vars.TENSORPASS_SITE_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

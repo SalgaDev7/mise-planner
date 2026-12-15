@@ -1,0 +1,8 @@
+Mise
+Copyright 2026 the Mise authors
+
+This product uses AI Connect, the SDK of TensorPass (https://tensorpass.app), under the Apache License 2.0.
+AI Connect, Copyright 2026 TensorPass.
+
+e2e/playedGateway.ts is adapted from apps/demo/e2e/playedGateway.ts of https://github.com/tensorpass/aiconnect,
+under the Apache License 2.0.
